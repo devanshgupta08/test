@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Girlfriend?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            perspective: 1000px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideIn 0.6s ease-out;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card.fade-out {
+            animation: fadeOut 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+        }
+
+        .question {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        @media (max-width: 600px) {
+            .question {
+                font-size: 1.8rem;
+            }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-yes:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-no {
+            background: #f0f0f0;
+            color: #333;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-no:hover {
+            background: #e0e0e0;
+            transform: translateY(-3px);
+        }
+
+        .btn-no:active {
+            transform: translateY(-1px);
+        }
+
+        /* Celebratory Screen */
+        .celebration {
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotateZ(-10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateZ(0deg);
+            }
+        }
+
+        .celebration-emoji {
+            font-size: 4rem;
+            animation: bounce 0.6s ease-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .celebration-text {
+            font-size: 1.3rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-self: center;
+            margin-top: 20px;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2rem;
+            animation: float-up 3s ease-out forwards;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) translateX(var(--tx)) scale(0.5);
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            animation: confetti-fall 3s ease-in forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotateZ(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotateZ(720deg);
+            }
+        }
+
+        /* Teasing Screen */
+        .teasing-message {
+            font-size: 1.5rem;
+            color: #666;
+            margin: 20px 0;
+        }
+
+        .teasing-emoji {
+            font-size: 3rem;
+            margin: 20px 0;
+            animation: wiggle 0.5s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% {
+                transform: rotateZ(0deg);
+            }
+            25% {
+                transform: rotateZ(-5deg);
+            }
+            75% {
+                transform: rotateZ(5deg);
+            }
+        }
+
+        /* Hidden state */
+        .hidden {
+            display: none;
+        }
+
+        /* Accessibility */
+        button:focus {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px 20px;
+                min-height: 350px;
+            }
+
+            .buttons {
+                gap: 10px;
+            }
+
+            button {
+                padding: 10px 24px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card" id="card">
+            <!-- Initial Screen -->
+            <div id="screen-initial">
+                <div class="question">Will you be my girlfriend? 💕</div>
+                <div class="buttons">
+                    <button class="btn-yes" onclick="handleYes()">Yes</button>
+                    <button class="btn-no" onclick="handleNo()">No</button>
+                </div>
+            </div>
+
+            <!-- Please Screen -->
+            <div id="screen-please" class="hidden">
+                <div class="question">Please? 😢</div>
+                <div class="buttons">
+                    <button class="btn-yes" onclick="handleYesFromPlease()">Yes</button>
+                    <button class="btn-no" onclick="handleNoAgain()">No</button>
+                </div>
+            </div>
+
+            <!-- Celebration Screen -->
+            <div id="screen-celebration" class="hidden">
+                <div class="celebration-emoji">Yay! 💖</div>
+                <div class="celebration-text">
+                    You just made me the happiest person ever! 🎉<br>
+                    I can't wait to spend more moments with you. 💕
+                </div>
+                <button class="restart-btn" onclick="restart()">Start Over</button>
+            </div>
+
+            <!-- Teasing Screen -->
+            <div id="screen-teasing" class="hidden">
+                <div class="teasing-emoji">🙃</div>
+                <div class="teasing-message">Aw, maybe next time!</div>
+                <div class="buttons">
+                    <button class="btn-yes" onclick="restart()" style="flex: 1;">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('card');
+        const screenInitial = document.getElementById('screen-initial');
+        const screenPlease = document.getElementById('screen-please');
+        const screenCelebration = document.getElementById('screen-celebration');
+        const screenTeasing = document.getElementById('screen-teasing');
+
+        function switchScreen(fromScreen, toScreen) {
+            card.classList.add('fade-out');
+            setTimeout(() => {
+                fromScreen.classList.add('hidden');
+                toScreen.classList.remove('hidden');
+                card.classList.remove('fade-out');
+                card.classList.add('celebration');
+                setTimeout(() => card.classList.remove('celebration'), 600);
+            }, 400);
+        }
+
+        function handleYes() {
+            createHearts();
+            createConfetti();
+            switchScreen(screenInitial, screenCelebration);
+        }
+
+        function handleNo() {
+            switchScreen(screenInitial, screenPlease);
+        }
+
+        function handleYesFromPlease() {
+            createHearts();
+            createConfetti();
+            switchScreen(screenPlease, screenCelebration);
+        }
+
+        function handleNoAgain() {
+            switchScreen(screenPlease, screenTeasing);
+        }
+
+        function restart() {
+            card.classList.add('fade-out');
+            setTimeout(() => {
+                screenInitial.classList.remove('hidden');
+                screenPlease.classList.add('hidden');
+                screenCelebration.classList.add('hidden');
+                screenTeasing.classList.add('hidden');
+                card.classList.remove('fade-out');
+                card.classList.add('celebration');
+                setTimeout(() => card.classList.remove('celebration'), 600);
+            }, 400);
+        }
+
+        function createHearts() {
+            const hearts = ['💕', '💖', '💗', '💝', '💓'];
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.bottom = '-50px';
+                    heart.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#00f2fe'];
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = ['🎉', '✨', '🎊', '⭐'][Math.floor(Math.random() * 4)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-20px';
+                confetti.style.fontSize = Math.random() * 20 + 15 + 'px';
+                confetti.style.setProperty('--delay', Math.random() * 0.5 + 's');
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+    </script>
+</body>
+</html>
